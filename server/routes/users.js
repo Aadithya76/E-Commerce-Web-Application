@@ -1,0 +1,11 @@
+const express = require('express');
+const userController = require('../controllers/userController');
+const verifyToken = require('../middleware/auth');
+
+const router = express.Router();
+
+router.get('/profile', verifyToken, userController.getUserProfile);
+
+router.put('/profile', verifyToken, userController.updateUserProfile);
+
+module.exports = router;
